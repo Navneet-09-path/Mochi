@@ -1,6 +1,6 @@
 # Mochi-Web
 
-**Mochi-Web** is a Chrome extension that simplifies web content for better accessibility using AI-powered text simplification via the Groq API. It helps users with reading difficulties, dyslexia, or those who prefer simplified content by transforming complex web pages into more accessible formats.
+**Mochi-Web** is a Chrome extension that simplifies web content for better accessibility using AI-powered text simplification via the Gemini API. It helps users with reading difficulties, dyslexia, or those who prefer simplified content by transforming complex web pages into more accessible formats.
 
 ## 🌟 Features
 
@@ -91,7 +91,7 @@
 
 ### API Configuration
 
-The extension uses the Groq API for text simplification. The API key is pre-configured in the code.
+The extension uses the Gemini API for text simplification. The API key is pre-configured in the code.
 
 **Note:** For production use, consider implementing a proper API key management system.
 
@@ -115,7 +115,7 @@ mochi2/
 ├── options.html            # Options page
 ├── options.css             # Options page styles
 ├── utils/
-│   ├── api.js              # Groq API integration
+│   ├── api.js              # Gemini API integration
 │   ├── crypto.js           # Encryption utilities (for API keys)
 │   └── dom.js              # DOM manipulation utilities
 ├── styles/
@@ -140,7 +140,7 @@ mochi2/
 
 ### API Integration
 
-- **Provider**: Groq API (https://api.groq.com)
+- **Provider**: Gemini API (https://api.gemini.com)
 - **Model**: `llama-3.1-70b-versatile`
 - **Endpoints**: OpenAI-compatible chat completions endpoint
 
@@ -150,7 +150,7 @@ mochi2/
 2. Popup sends message to content script
 3. Content script extracts page text
 4. Content script sends text to background service worker
-5. Service worker calls Groq API
+5. Service worker calls Gemini API
 6. Service worker returns simplified HTML
 7. Content script replaces page content
 
@@ -179,25 +179,25 @@ mochi2/
 
 - Check internet connection
 - Verify API key is valid (if using custom key)
-- Check Groq API status
+- Check Gemini API status
 
 ## 🔒 Privacy & Security
 
 - **Local Processing**: Display settings stored locally in Chrome
-- **API Calls**: Text content is sent to Groq API for processing
+- **API Calls**: Text content is sent to Gemini API for processing
 - **No Data Collection**: The extension does not collect or store user data
 - **API Key**: Currently hardcoded in the extension (consider securing for production)
 
 ## 📝 License
 
 This project is provided as-is. Please review and comply with:
-- Groq API Terms of Service
+- Gemini API Terms of Service
 - OpenDyslexic Font License
 - Chrome Extension policies
 
 ## 🙏 Credits
 
-- **Groq API**: For AI-powered text simplification
+- **Gemini API**: For AI-powered text simplification
 - **OpenDyslexic Font**: Created by Abbie Gonzalez for improved readability
 - **Chrome Extensions API**: For extension framework
 

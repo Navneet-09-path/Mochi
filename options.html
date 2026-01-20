@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mochi-Web Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Mochi-Web Settings</h1>
+    
+    <div class="section">
+      <h2>Groq API Configuration</h2>
+      <div class="form-group">
+        <label for="apiKey">Groq API Key:</label>
+        <input type="password" id="apiKey" placeholder="gsk-...">
+        <p class="help-text">
+          Your API key is encrypted and stored locally. 
+          <a href="https://console.groq.com/keys" target="_blank">Get your API key</a>
+        </p>
+      </div>
+      
+      <button id="saveApiKey" class="primary-btn">Save API Key</button>
+      <button id="testApiKey" class="secondary-btn">Test Connection</button>
+      
+      <div id="testResult" class="test-result"></div>
+    </div>
+    
+    <div class="section">
+      <h2>Default Settings</h2>
+      
+      <div class="form-group">
+        <label for="defaultLevel">Default Simplification Level:</label>
+        <select id="defaultLevel" class="dropdown">
+          <option value="LOW">Low</option>
+          <option value="MID" selected>Mid</option>
+          <option value="HIGH">High</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="defaultMode">Default Reading Mode:</label>
+        <select id="defaultMode" class="dropdown">
+          <option value="General" selected>General</option>
+          <option value="Focus/Attention">Focus/Attention</option>
+          <option value="Processing">Processing</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="defaultTheme">Default Theme:</label>
+        <select id="defaultTheme" class="dropdown">
+          <option value="default" selected>Default</option>
+          <option value="cream">Cream</option>
+          <option value="dark">Dark</option>
+          <option value="sepia">Sepia</option>
+          <option value="high-contrast">High Contrast</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Privacy</h2>
+      <p class="privacy-notice">
+        <strong>Privacy Guarantee:</strong><br>
+        • Your API key is encrypted locally<br>
+        • Web content is sent directly to OpenAI API<br>
+        • No data is stored on external servers<br>
+        • Processing happens in real-time only<br>
+        • You can clear all data anytime
+      </p>
+      
+      <button id="clearData" class="danger-btn">Clear All Settings</button>
+    </div>
+    
+    <div class="section">
+      <button id="saveSettings" class="primary-btn">Save All Settings</button>
+      <div id="saveStatus" class="save-status"></div>
+    </div>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Base styles for all themes */
+.mochi-theme-default {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.mochi-theme-cream {
+  background-color: #fefae0 !important;
+  color: #000000 !important;
+}
+
+.mochi-theme-dark {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.mochi-theme-sepia {
+  background-color: #f4ecd8 !important;
+  color: #5b4636 !important;
+}
+
+.mochi-theme-high-contrast {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+}
+
+/* Ensure all elements inherit theme */
+.mochi-theme-default *,
+.mochi-theme-cream *,
+.mochi-theme-dark *,
+.mochi-theme-sepia *,
+.mochi-theme-high-contrast * {
+  background-color: inherit !important;
+  color: inherit !important;
+  border-color: currentColor !important;
+}
+
+/* High contrast specific */
+.mochi-theme-high-contrast a {
+  color: #00ffff !important;
+}
+
+.mochi-theme-high-contrast strong,
+.mochi-theme-high-contrast b {
+  color: #ff00ff !important;
+}
+
+/* Dark theme links */
+.mochi-theme-dark a {
+  color: #80c0ff !important;
+}
+
+/* Sepia theme links */
+.mochi-theme-sepia a {
+  color: #8b4513 !important;
+}

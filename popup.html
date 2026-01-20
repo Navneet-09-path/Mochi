@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mochi-Web</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Mochi-Web</h1>
+      <div class="status" id="status">Ready</div>
+    </header>
+    
+    <div class="section">
+      <h3>Simplify Level</h3>
+      <div class="btn-group">
+        <button class="level-btn active" data-level="LOW">Low</button>
+        <button class="level-btn" data-level="MID">Mid</button>
+        <button class="level-btn" data-level="HIGH">High</button>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h3>Reading Mode</h3>
+      <select id="readingMode" class="dropdown">
+        <option value="General">General</option>
+        <option value="Focus/Attention">Focus/Attention</option>
+        <option value="Processing">Processing</option>
+      </select>
+    </div>
+    
+    <div class="section">
+      <h3>Display</h3>
+      <div class="display-controls">
+        <label class="checkbox">
+          <input type="checkbox" id="openDyslexic">
+          OpenDyslexic Font
+        </label>
+        
+        <label class="dropdown-label">Theme:
+          <select id="theme" class="dropdown">
+            <option value="default">Default</option>
+            <option value="cream">Cream</option>
+            <option value="dark">Dark</option>
+            <option value="sepia">Sepia</option>
+            <option value="high-contrast">High Contrast</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h3>Spacing</h3>
+      <div class="slider-group">
+        <label>Line Height: <span id="lineHeightValue">1.5</span></label>
+        <input type="range" id="lineHeight" min="1" max="3" step="0.1" value="1.5">
+        
+        <label>Letter Spacing: <span id="letterSpacingValue">0</span></label>
+        <input type="range" id="letterSpacing" min="0" max="0.5" step="0.05" value="0">
+        
+        <label>Word Spacing: <span id="wordSpacingValue">0</span></label>
+        <input type="range" id="wordSpacing" min="0" max="1" step="0.1" value="0">
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <button id="simplifyBtn" class="primary-btn">Simplify Page</button>
+      <button id="restoreBtn" class="secondary-btn">Restore Original</button>
+    </div>
+    
+    <footer class="footer">
+      <a href="options.html" target="_blank">Settings</a>
+      <div id="apiStatus" class="api-status"></div>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

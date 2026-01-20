@@ -1,0 +1,251 @@
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/OpenDyslexic-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/OpenDyslexic-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/OpenDyslexic-Italic.woff2') format('woff2');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/OpenDyslexic-BoldItalic.woff2') format('woff2');
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Enhanced OpenDyslexic styling with visual support */
+.opendyslexic-font,
+.opendyslexic-font * {
+  font-family: 'OpenDyslexic', 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif !important;
+  letter-spacing: 0.07em !important;
+  word-spacing: 0.15em !important;
+  line-height: 1.8 !important;
+  font-size: 1.05em !important;
+}
+
+/* Paragraph and text block enhancements */
+.opendyslexic-font p,
+.opendyslexic-font li,
+.opendyslexic-font dd,
+.opendyslexic-font dt {
+  margin-bottom: 1.2em !important;
+  text-align: justify !important;
+  hyphens: auto !important;
+  background: linear-gradient(transparent 95%, rgba(0, 100, 255, 0.1) 95%) !important;
+  padding-bottom: 0.3em !important;
+}
+
+/* Heading styles */
+.opendyslexic-font h1,
+.opendyslexic-font h2,
+.opendyslexic-font h3,
+.opendyslexic-font h4,
+.opendyslexic-font h5,
+.opendyslexic-font h6 {
+  letter-spacing: 0.1em !important;
+  margin-top: 2em !important;
+  margin-bottom: 1em !important;
+  line-height: 1.4 !important;
+  position: relative !important;
+  padding-bottom: 0.5em !important;
+}
+
+.opendyslexic-font h1::after,
+.opendyslexic-font h2::after,
+.opendyslexic-font h3::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, 
+    rgba(0, 100, 255, 0.8) 0%,
+    rgba(0, 100, 255, 0.4) 50%,
+    rgba(0, 100, 255, 0.8) 100%) !important;
+  border-radius: 2px !important;
+}
+
+/* List improvements */
+.opendyslexic-font ul,
+.opendyslexic-font ol {
+  padding-left: 2.5em !important;
+  margin: 1.5em 0 !important;
+}
+
+.opendyslexic-font li {
+  margin-bottom: 0.8em !important;
+  position: relative !important;
+  padding-left: 0.5em !important;
+}
+
+.opendyslexic-font li::before {
+  content: '→' !important;
+  position: absolute !important;
+  left: -1.5em !important;
+  color: rgba(0, 100, 255, 0.8) !important;
+  font-weight: bold !important;
+}
+
+.opendyslexic-font ol li::before {
+  content: counter(list-item) '. ' !important;
+  left: -2.5em !important;
+  width: 2em !important;
+  text-align: right !important;
+}
+
+/* Link enhancements */
+.opendyslexic-font a {
+  text-decoration: underline wavy rgba(0, 100, 255, 0.4) !important;
+  text-underline-offset: 0.3em !important;
+  color: #0064ff !important;
+  font-weight: bold !important;
+  transition: all 0.3s ease !important;
+}
+
+.opendyslexic-font a:hover {
+  text-decoration: underline solid #0064ff !important;
+  background-color: rgba(0, 100, 255, 0.1) !important;
+  padding: 0.1em 0.3em !important;
+  border-radius: 3px !important;
+  margin: -0.1em -0.3em !important;
+}
+
+/* Bold and emphasis */
+.opendyslexic-font strong,
+.opendyslexic-font b {
+  color: #0047ab !important;
+  text-shadow: 1px 1px 2px rgba(0, 71, 171, 0.2) !important;
+  position: relative !important;
+}
+
+.opendyslexic-font strong::after,
+.opendyslexic-font b::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: -0.1em !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 0.2em !important;
+  background: linear-gradient(90deg, 
+    rgba(0, 71, 171, 0.3) 0%,
+    transparent 100%) !important;
+  border-radius: 0.1em !important;
+}
+
+/* Italics */
+.opendyslexic-font em,
+.opendyslexic-font i {
+  font-style: italic !important;
+  color: #8b0000 !important;
+  background: linear-gradient(transparent 60%, rgba(139, 0, 0, 0.1) 60%) !important;
+}
+
+/* Code and preformatted text */
+.opendyslexic-font code,
+.opendyslexic-font pre {
+  font-family: 'OpenDyslexic Mono', 'Courier New', monospace !important;
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-radius: 4px !important;
+  padding: 0.3em 0.6em !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Blockquotes */
+.opendyslexic-font blockquote {
+  border-left: 0.5em solid rgba(0, 100, 255, 0.5) !important;
+  padding-left: 1.5em !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  background: rgba(0, 100, 255, 0.05) !important;
+  border-radius: 0 8px 8px 0 !important;
+  font-style: italic !important;
+}
+
+/* Tables */
+.opendyslexic-font table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 2em 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.opendyslexic-font th {
+  background: linear-gradient(135deg, #0064ff, #0047ab) !important;
+  color: white !important;
+  padding: 1em !important;
+  text-align: left !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+}
+
+.opendyslexic-font td {
+  padding: 0.8em 1em !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+.opendyslexic-font tr:nth-child(even) {
+  background: rgba(0, 100, 255, 0.05) !important;
+}
+
+/* Focus states for accessibility */
+.opendyslexic-font a:focus,
+.opendyslexic-font button:focus,
+.opendyslexic-font input:focus,
+.opendyslexic-font select:focus,
+.opendyslexic-font textarea:focus {
+  outline: 3px solid rgba(255, 165, 0, 0.8) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(255, 165, 0, 0.2) !important;
+  border-radius: 3px !important;
+}
+
+/* Reading line guide */
+.opendyslexic-font::selection {
+  background: rgba(0, 100, 255, 0.3) !important;
+}
+
+.opendyslexic-font p::selection,
+.opendyslexic-font li::selection,
+.opendyslexic-font span::selection {
+  background: rgba(0, 100, 255, 0.2) !important;
+}
+
+/* Print optimization */
+@media print {
+  .opendyslexic-font {
+    color: black !important;
+    background: white !important;
+  }
+  
+  .opendyslexic-font a {
+    color: black !important;
+    text-decoration: underline !important;
+  }
+  
+  .opendyslexic-font strong,
+  .opendyslexic-font b {
+    color: black !important;
+    font-weight: 900 !important;
+  }
+}

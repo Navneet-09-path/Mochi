@@ -96,9 +96,11 @@ async function simplifyPage(settings) {
   showProcessingOverlay();
   
   try {
-    // Save original content
+    // Save original content (excluding the processing overlay)
     if (!originalContent) {
-      originalContent = document.body.innerHTML;
+      const overlay = document.getElementById(processingOverlayId);
+      const overlayHTML = overlay ? overlay.outerHTML : '';
+      originalContent = document.body.innerHTML.replace(overlayHTML, '');
     }
     
     // Extract and clean text
@@ -173,10 +175,70 @@ async function getCurrentSettings() {
 
 function restorePage() {
   if (originalContent) {
+    // Restore original HTML content
     document.body.innerHTML = originalContent;
+    
+    // Remove all extension-added CSS classes from body
+    document.body.classList.remove('opendyslexic-font');
+    document.body.className = document.body.className.replace(/mochi-theme-\w+/g, '');
+    
+    // Remove all extension-added inline styles from body
+    document.body.style.lineHeight = '';
+    document.body.style.letterSpacing = '';
+    document.body.style.wordSpacing = '';
+    
+    // Remove simplified content container if it exists
+    const simplifiedContainer = document.getElementById('mochi-simplified-content');
+    if (simplifiedContainer) {
+      simplifiedContainer.remove();
+    }
+    
+    // Remove processing overlay if it exists
+    const overlay = document.getElementById(processingOverlayId);
+    if (overlay) {
+      overlay.remove();
+    }
+    
+    // Recreate the processing overlay for future use
+    createProcessingOverlay();
+    
+    // Reset state variables
     originalContent = null;
     isProcessing = false;
-    console.log('Page restored');
+    currentRequestId = null;
+    
+    console.log('Page restored to original state');
+  } else {
+    // Even if originalContent is null, clean up any modifications
+    // Remove extension-added CSS classes
+    document.body.classList.remove('opendyslexic-font');
+    document.body.className = document.body.className.replace(/mochi-theme-\w+/g, '');
+    
+    // Remove extension-added inline styles
+    document.body.style.lineHeight = '';
+    document.body.style.letterSpacing = '';
+    document.body.style.wordSpacing = '';
+    
+    // Remove simplified content container if it exists
+    const simplifiedContainer = document.getElementById('mochi-simplified-content');
+    if (simplifiedContainer) {
+      simplifiedContainer.remove();
+    }
+    
+    // Remove processing overlay if it exists
+    const overlay = document.getElementById(processingOverlayId);
+    if (overlay) {
+      overlay.remove();
+    }
+    
+    // Recreate the processing overlay for future use
+    createProcessingOverlay();
+    
+    // Reset state variables
+    isProcessing = false;
+    currentRequestId = null;
+    
+    console.log('Page cleaned up (no original content saved)');
   }
 }
 
